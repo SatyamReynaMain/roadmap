@@ -1,0 +1,228 @@
+# roadmapKUBERNETES ROADMAP
+│
+├── 1. PREREQUISITES
+│   ├── Linux
+│   │   ├── Processes, signals, systemd
+│   │   ├── File system, permissions
+│   │   ├── Networking (ip, ss, iptables, nftables, DNS)
+│   │   └── cgroups v2, namespaces
+│   ├── Networking basics
+│   │   ├── TCP/IP, DNS, HTTP/HTTPS, TLS
+│   │   ├── NAT, CIDR, subnets
+│   │   └── Load balancing (L4 vs L7)
+│   ├── Containers
+│   │   ├── Docker/Podman, Dockerfile, multi-stage builds
+│   │   ├── OCI images, registries
+│   │   ├── containerd, CRI-O, runc
+│   │   └── Image scanning basics
+│   ├── YAML, JSON, Helm-style templating
+│   └── Git, CI/CD basics
+│
+├── 2. BEGINNER (0-1 yr): CORE CONCEPTS
+│   ├── Architecture
+│   │   ├── Control plane: API server, etcd, scheduler, controller-manager
+│   │   ├── Node: kubelet, kube-proxy, container runtime
+│   │   └── Add-ons: CoreDNS, CNI, CSI
+│   ├── Local clusters
+│   │   ├── kind, minikube, k3s/k3d, Docker Desktop
+│   ├── kubectl
+│   │   ├── get, describe, logs, exec, apply, diff
+│   │   ├── contexts, kubeconfig, kubectx/kubens
+│   │   └── JSONPath, custom-columns, explain
+│   ├── Workloads
+│   │   ├── Pod (lifecycle, multi-container, init containers, sidecar containers)
+│   │   ├── ReplicaSet
+│   │   ├── Deployment (rolling update, rollback, strategy)
+│   │   ├── StatefulSet
+│   │   ├── DaemonSet
+│   │   └── Job, CronJob
+│   ├── Configuration
+│   │   ├── ConfigMap
+│   │   ├── Secret
+│   │   ├── Env vars, volume mounts
+│   │   └── Downward API
+│   ├── Services & networking basics
+│   │   ├── ClusterIP, NodePort, LoadBalancer, ExternalName
+│   │   ├── Headless services
+│   │   └── DNS and service discovery
+│   ├── Storage basics
+│   │   ├── Volumes (emptyDir, hostPath)
+│   │   ├── PV, PVC, StorageClass
+│   │   └── Access modes, reclaim policy
+│   ├── Namespaces, labels, selectors, annotations
+│   └── Resource requests & limits
+│
+├── 3. JUNIOR-MID (1-3 yrs): OPERATIONS
+│   ├── Scheduling
+│   │   ├── nodeSelector, affinity/anti-affinity
+│   │   ├── Taints & tolerations
+│   │   ├── Topology spread constraints
+│   │   ├── Priority & preemption
+│   │   └── Pod overhead, QoS classes
+│   ├── Probes & lifecycle
+│   │   ├── Liveness, readiness, startup
+│   │   ├── preStop/postStart hooks
+│   │   └── Graceful shutdown, terminationGracePeriod
+│   ├── Autoscaling
+│   │   ├── HPA (CPU, memory, custom metrics)
+│   │   ├── VPA
+│   │   ├── KEDA (event-driven)
+│   │   ├── Cluster Autoscaler
+│   │   └── In-place pod resize
+│   ├── Ingress & Gateway
+│   │   ├── Ingress (NGINX retired, so learn alternatives)
+│   │   ├── Gateway API (GatewayClass, Gateway, HTTPRoute, GRPCRoute)
+│   │   ├── Controllers: Envoy Gateway, Traefik, Istio, Cilium, HAProxy
+│   │   └── TLS, cert-manager, Let's Encrypt
+│   ├── Helm
+│   │   ├── Charts, values, templates, hooks
+│   │   ├── Repos/OCI registries
+│   │   └── Chart testing, helm diff
+│   ├── Kustomize
+│   │   ├── Bases, overlays, patches
+│   │   └── Components, generators
+│   ├── RBAC & basic security
+│   │   ├── Role, ClusterRole, bindings
+│   │   ├── ServiceAccounts, token projection
+│   │   └── Pod Security Standards/Admission
+│   ├── Basic observability
+│   │   ├── metrics-server
+│   │   ├── Prometheus + Grafana
+│   │   ├── Loki/EFK logging
+│   │   └── Events
+│   ├── Troubleshooting
+│   │   ├── CrashLoopBackOff, ImagePullBackOff, OOMKilled, Pending, Evicted
+│   │   ├── kubectl debug, ephemeral containers
+│   │   └── Node NotReady
+│   └── Managed K8s
+│       ├── EKS, AKS, GKE
+│       └── Basic cluster provisioning
+│
+├── 4. MID-SENIOR (3-5 yrs): PRODUCTION
+│   ├── GitOps & delivery
+│   │   ├── Argo CD (ApplicationSet, app-of-apps, sync waves)
+│   │   ├── Flux
+│   │   ├── Argo Rollouts, Flagger
+│   │   └── Progressive delivery (canary, blue/green)
+│   ├── Networking deep dive
+│   │   ├── CNI: Cilium, Calico
+│   │   ├── eBPF networking
+│   │   ├── NetworkPolicy, CiliumNetworkPolicy
+│   │   ├── kube-proxy modes (iptables, IPVS, nftables, replacement)
+│   │   ├── Dual-stack, IPv6
+│   │   ├── CoreDNS tuning, NodeLocal DNSCache
+│   │   └── Multi-cluster networking
+│   ├── Service mesh
+│   │   ├── Istio (sidecar and ambient)
+│   │   ├── Linkerd
+│   │   ├── mTLS, traffic shifting, retries, circuit breaking
+│   │   └── Cilium service mesh
+│   ├── Storage advanced
+│   │   ├── CSI drivers
+│   │   ├── Volume snapshots, cloning, expansion
+│   │   ├── Rook-Ceph, Longhorn, OpenEBS
+│   │   └── Stateful apps: DBs with operators
+│   ├── Security
+│   │   ├── Policy engines: Kyverno, OPA Gatekeeper, ValidatingAdmissionPolicy
+│   │   ├── Secrets: External Secrets Operator, Vault, CSI Secrets Store, Sealed Secrets
+│   │   ├── Image signing: Cosign, Sigstore
+│   │   ├── SBOM, Trivy, Grype
+│   │   ├── Runtime security: Falco, Tetragon
+│   │   ├── Workload identity (IRSA, Pod Identity, Workload Identity)
+│   │   └── CIS benchmarks, kube-bench
+│   ├── Observability
+│   │   ├── OpenTelemetry (traces, metrics, logs)
+│   │   ├── Prometheus Operator, Thanos/Mimir
+│   │   ├── Tempo/Jaeger
+│   │   ├── Alerting, Alertmanager, SLO/SLI
+│   │   └── eBPF observability (Pixie, Hubble)
+│   ├── Node autoscaling & cost
+│   │   ├── Karpenter
+│   │   ├── Spot/preemptible strategies
+│   │   ├── Kubecost/OpenCost
+│   │   └── Rightsizing, FinOps
+│   ├── Infrastructure as Code
+│   │   ├── Terraform/OpenTofu for clusters
+│   │   ├── Crossplane
+│   │   └── Pulumi
+│   ├── CI/CD integration
+│   │   ├── GitHub Actions, GitLab CI, Tekton
+│   │   ├── Build: Kaniko, BuildKit, ko
+│   │   └── Preview environments
+│   ├── Reliability
+│   │   ├── PodDisruptionBudgets
+│   │   ├── Multi-AZ design
+│   │   ├── Chaos engineering (Chaos Mesh, Litmus)
+│   │   └── Load testing
+│   └── Upgrades
+│       ├── Version skew policy
+│       ├── API deprecations (pluto, kubent)
+│       ├── Node rolling/blue-green upgrades
+│       └── Add-on compatibility
+│
+├── 5. SENIOR/STAFF (5-7 yrs): ARCHITECTURE & PLATFORM
+│   ├── Extending Kubernetes
+│   │   ├── CRDs (validation, CEL, versioning, conversion webhooks)
+│   │   ├── Operators (Operator SDK, Kubebuilder)
+│   │   ├── Controllers, reconcile loops
+│   │   ├── client-go, controller-runtime
+│   │   ├── Admission webhooks (mutating/validating)
+│   │   └── Aggregated API server
+│   ├── Control plane internals
+│   │   ├── etcd (backup, restore, defrag, tuning, quorum)
+│   │   ├── API server flow (authn, authz, admission, audit)
+│   │   ├── API Priority & Fairness
+│   │   ├── Scheduler framework, custom schedulers
+│   │   └── Kubelet internals, CRI, CNI, CSI
+│   ├── Cluster lifecycle
+│   │   ├── kubeadm
+│   │   ├── Cluster API (CAPI)
+│   │   ├── Talos, Rancher, OpenShift
+│   │   ├── Bare metal (Metal3, Tinkerbell)
+│   │   └── Air-gapped/on-prem
+│   ├── Multi-cluster & multi-tenancy
+│   │   ├── Fleet management (Argo CD, Rancher Fleet, Open Cluster Management)
+│   │   ├── vCluster, Capsule, Hierarchical Namespaces
+│   │   ├── Cluster federation patterns
+│   │   ├── Multi-region, DR strategies
+│   │   └── Velero backup/restore
+│   ├── Platform engineering
+│   │   ├── Internal Developer Platform
+│   │   ├── Backstage
+│   │   ├── Golden paths, self-service
+│   │   ├── Score, Kratix, Crossplane compositions
+│   │   └── Platform as a product, DORA metrics
+│   ├── AI/ML on Kubernetes
+│   │   ├── GPU scheduling (NVIDIA operator, MIG, time-slicing)
+│   │   ├── Dynamic Resource Allocation (DRA)
+│   │   ├── Kueue, Volcano (batch/queueing)
+│   │   ├── Kubeflow, Ray, KServe
+│   │   ├── LLM inference serving (vLLM)
+│   │   └── Model/data storage and caching
+│   ├── Advanced security
+│   │   ├── Threat modeling
+│   │   ├── Zero trust, SPIFFE/SPIRE
+│   │   ├── Sandboxing: gVisor, Kata Containers
+│   │   ├── Supply chain: SLSA, in-toto, admission verification
+│   │   ├── User namespaces
+│   │   └── Compliance (SOC2, PCI, HIPAA) and audit
+│   ├── Performance & scale
+│   │   ├── Scaling to 5k+ nodes
+│   │   ├── etcd and API server tuning
+│   │   ├── Network and CNI performance
+│   │   └── Kernel/node tuning
+│   ├── Edge & alternative distributions
+│   │   ├── k3s, MicroK8s, KubeEdge
+│   │   └── WebAssembly workloads (SpinKube)
+│   └── Governance & strategy
+│       ├── Build vs buy decisions
+│       ├── Cost governance
+│       ├── SLOs, incident management, postmortems
+│       └── Mentoring, standards, documentation
+│
+└── 6. CERTIFICATIONS (OPTIONAL PATH)
+    ├── KCNA → KCSA (entry)
+    ├── CKAD (developer)
+    ├── CKA (admin)
+    ├── CKS (security)
+    └── Cloud: AWS/Azure/GCP specialty, Istio/Cilium/Argo certs
